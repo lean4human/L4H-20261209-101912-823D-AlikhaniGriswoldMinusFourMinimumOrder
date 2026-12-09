@@ -24,6 +24,30 @@
           "value": "这道题检验原论文例子的阶数是否恰好达到连通图拥有支配根 $-4$ 的门槛。"
         }
       },
+      "review": {
+        "boundary_cases": "The exclusion covers all orders 1 through 32, with D(G,-4) = -4 at order one. Order 33 is the witness size. The empty graph lies outside the domain.",
+        "correspondence": {
+          "conclusion": "The affirmative answer requires both a connected simple graph of order 33 with zero evaluation and nonvanishing for every connected simple graph of smaller positive order.",
+          "correspondence": "Fin n represents the n-vertex graphs up to relabeling, and the finset filter computes the same integer polynomial evaluation. The conjunction of attainment and strict exclusion expresses exactly the least-order assertion.",
+          "definitions": "For a finite simple graph, S dominates if every vertex is in S or adjacent to a member of S. The ordinary domination polynomial counts each such S once by its size, and the target evaluates it at -4.",
+          "hypotheses": "The graphs are finite, nonempty, connected, simple and undirected. The exclusion ranges over each natural order n with 1 ≤ n < 33 and each connected simple graph on Fin n.",
+          "reviewer": "site-review-DYCD6H-KGK_nMQUn7tSih2bPfEh5rnRmjUuR0GJiU6M",
+          "scope": "The target formalizes the affirmative answer to Section 4, item 2. The paper settles attainment and asks about minimality. Section 4 items 1 and 3 pose independent questions on other roots and an infinite family.",
+          "source_statement": "Saeid Alikhani and Max Griswold, On the Integer Domination Root Conjecture, arXiv:2608.00109v1, Section 4, item 2, p. 5, asks whether 33 is the least order admitting domination root -4. Sections 1 and 2 give the definitions and the 33-vertex witness."
+        },
+        "dependencies": "The frozen proposition uses Mathlib graphs, finsets and integer operations. The source correspondence uses Sections 1, 2 and 4 of the fixed paper. The submitted disproof imports a separately pinned TrureTuring module.",
+        "domains": "Vertex sets are Fin n, adjacent pairs are symmetric and irreflexive, subset size is a natural number, and evaluation is in the integers. Relabeling preserves every property used.",
+        "evidence": {
+          "audit_sha256": "2a3cbe0a7416bf0578172c6a1c90b5b4df49021134ef53394a6c2fcc4e3b29f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6b7a0784c9fc3e9dc3a226784cb9b46ccefbfecaf139fd83c23f9543b81a52b"
+        },
+        "nonvacuity": "Theorem 2.1 and Corollary 2.2 give the order-33 witness. Each positive finite order has simple connected graphs, and the 21-vertex TrureTuring witness contradicts the universal exclusion.",
+        "preparer": "site-publication-0f02748bf536a994103b137afdff63a6d4dc3cb0",
+        "reviewer": "site-review-DYCD6H-KGK_nMQUn7tSih2bPfEh5rnRmjUuR0GJiU6M",
+        "source_sha256": "da77f17f7ae9bee08412e4a12f717b7db2559a7b7d20f5de909368afcd342507",
+        "target_digest": "168902705955b6239ff82aabbee58bd60ede2752db330ed7513c89bf3ceff526"
+      },
       "source": {
         "authors": [
           "Saeid Alikhani",
@@ -35,7 +59,7 @@
         "revision": "0f02748bf536a994103b137afdff63a6d4dc3cb0",
         "sha256": "da77f17f7ae9bee08412e4a12f717b7db2559a7b7d20f5de909368afcd342507"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "168902705955b6239ff82aabbee58bd60ede2752db330ed7513c89bf3ceff526"
     }
   }
