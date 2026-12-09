@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton connected graph is included at n = 1. Zero order is outside the range and the connectedness condition also excludes the empty graph.",
+      "clause": "graph-class",
+      "conclusion": "The entire proposition concerns the same class of finite connected simple undirected graphs in the existence and exclusion clauses.",
+      "definitions": "Fin n supplies exactly n vertices. SimpleGraph encodes symmetric irreflexive adjacency, and Connected expresses the existence of a path between each pair together with nonemptiness.",
+      "dependencies": "The vertex type, simple adjacency and connectedness are Mathlib notions. Transport along a bijection preserves adjacency, paths and the weighted subset sum.",
+      "hypotheses": "Connectedness is asserted for the witness and required as a hypothesis for smaller graphs. The positive order restriction carries the nonempty convention of the question.",
+      "nonvacuity": "The quantified smaller graph class is populated at every allowed n, for example by the complete graph on Fin n. The paper also supplies the connected graph at order 33.",
+      "quantifiers": "The witness has vertex type Fin 33 and the exclusion ranges over every SimpleGraph on Fin n for each positive n below 33. Relabeling transfers the property to every graph of the corresponding order.",
+      "scope_and_credit": "Alikhani and Griswold specify the graph class in Section 1, p. 1. The particular structure of their 33-vertex example is part of the witness, while the question ranges over the whole graph class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For each allowed positive n, the empty set fails the filter and the full vertex set passes it. At order one the singleton contributes exactly -4.",
+      "clause": "ordinary-domination-evaluation",
+      "conclusion": "The weighted sum is exactly D(G,-4) in integers. Injectivity of the integer embedding into the complex numbers preserves both equality to zero and nonvanishing at this argument.",
+      "definitions": "The powerset contains each vertex subset once. Grouping the surviving summands by S.card recovers the coefficient d(G,k) of the ordinary domination polynomial in Section 1.",
+      "dependencies": "The target uses Mathlib finite sets, finite sums and the integer ring. Grouping subsets by size relates the polynomial coefficients to the coded summation.",
+      "hypotheses": "Membership by itself covers a vertex already in S. For a vertex outside S the predicate requires adjacency to a vertex in S. The subset can be disconnected.",
+      "nonvacuity": "The full vertex set contributes the leading term and the sum always has a summand. Root equality tests cancellation among the weighted dominating sets.",
+      "quantifiers": "The filter checks every vertex v. A vertex outside S requires at least one neighbor w in S. The sum ranges over each subset S of the finite vertex set.",
+      "scope_and_credit": "The ordinary domination predicate and polynomial come from Section 1, p. 1. The target specializes evaluation to the integer root singled out by Section 4, item 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order 33 occurs only in the attainment conjunct. It lies at the upper endpoint of the strict exclusion interval and is therefore outside that interval.",
+      "clause": "attainment-at-33",
+      "conclusion": "The first conjunct asserts attainment of root -4 exactly at order 33. It is one of the two requirements for 33 to be the least order.",
+      "definitions": "G.Connected uses connectivity of the whole graph, and the integer sum in the preceding definition tests the polynomial of that same graph at -4.",
+      "dependencies": "Theorem 2.1 gives the x + 4 factor of the polynomial of G33, from which Corollary 2.2 identifies the root. The Lean target expresses the corresponding existence as part of its proposition.",
+      "hypotheses": "The witness is a simple undirected graph of order 33 and is connected. Neither its edge count nor the multiplicity of the root is a premise of the claim.",
+      "nonvacuity": "Section 2 specifies the 33 vertices and a connected edge set. Corollary 2.2 supplies the root for that graph and makes the witness requirement attainable.",
+      "quantifiers": "There exists a graph on exactly Fin 33. A single graph satisfying both conjuncts gives the witness needed for the affirmative answer.",
+      "scope_and_credit": "Saeid Alikhani and Max Griswold establish order-33 attainment in Theorem 2.1 and Corollary 2.2, p. 2. Section 4, item 2 asks whether this bound is minimal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes n = 1 and n = 32, excludes n = 0, and leaves n = 33 to the existence clause, matching the positive orders strictly below the proposed minimum.",
+      "clause": "strict-exclusion-below-33",
+      "conclusion": "The second conjunct asserts nonvanishing for every graph in the smaller-order domain. Together with attainment, it is equivalent to the affirmative minimum-order claim.",
+      "definitions": "The order is the count of vertices and the property excluded at smaller orders is vanishing of the ordinary domination polynomial at -4.",
+      "dependencies": "The universal assertion uses only the target's ordinary domination sum and Mathlib graph notions. A connected graph at any order in the interval with zero evaluation suffices to refute it.",
+      "hypotheses": "The implications impose 1 ≤ n, n < 33 and connectivity. Every simple graph of an allowed order is represented, with no further hypotheses on its structure.",
+      "nonvacuity": "There are connected graphs in the allowed interval. In particular the TrureTuring counterexample is connected, lies at n = 21 and has zero evaluation, so the exclusion is substantive and false.",
+      "quantifiers": "The order is universally quantified first, then the graph over that order. The interval of integers from 1 through 32 is identical to the specified interval of naturals.",
+      "scope_and_credit": "The exclusion is the open part of the authors' Section 4, item 2 on p. 5. TrureTuring supplies a 21-vertex refutation and thereby an upper bound of 21 on the true least order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6b7a0784c9fc3e9dc3a226784cb9b46ccefbfecaf139fd83c23f9543b81a52b",
+  "repository": "lean4human/L4H-20261209-101912-823D-AlikhaniGriswoldMinusFourMinimumOrder",
+  "reviewer_operation": "site-review-DYCD6H-KGK_nMQUn7tSih2bPfEh5rnRmjUuR0GJiU6M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1, p. 1 fixes the graph class, the ordinary dominating-set condition and the polynomial. Section 4, item 2, p. 5 asks for the least order to be 33. This holds exactly when a connected simple graph of order 33 has root -4 and every connected simple graph of smaller positive order has nonzero evaluation. Theorem 2.1 and Corollary 2.2 already give the former. The powerset filter, integer weight, existential witness and universal exclusion in the frozen target account for every part of the question. The branch-cancellation and infinite-family questions in items 1 and 3 are separate.",
+  "source_digest": "da77f17f7ae9bee08412e4a12f717b7db2559a7b7d20f5de909368afcd342507",
+  "target_id": "proposition"
+}
