@@ -17,6 +17,25 @@ Saeid Alikhani and Max Griswold, On the Integer Domination Root Conjecture, arXi
 
 The graph is finite, nonempty, connected, simple and undirected. The sum counts each ordinary dominating vertex subset once. Such a subset may induce a disconnected subgraph. The order is the number of vertices, and the polynomial is evaluated at the integer $-4$.
 
+## Source attribution
+
+Authors: Saeid Alikhani, Max Griswold
+
+Location: Section 4, item 2, p. 5. See Section 1, p. 1, for the definition of domination and Section 2, Theorem 2.1 and Corollary 2.2, p. 2, for attainment at order 33.
+
+Alikhani and Griswold establish attainment at order 33 in Theorem 2.1 and Corollary 2.2 and ask about minimality in Section 4, item 2. TrureTuring refutes minimality with a connected graph on 21 vertices. The refutation gives an upper bound of 21 for the least order.
+
+Previous manuscript commit: `0f02748bf536a994103b137afdff63a6d4dc3cb0`
+
+## 中文题面
+
+设 $G=(V,E)$ 为有限非空连通无向简单图。若 $S\subseteq V$ 之外的每个顶点都与 $S$ 中的某个顶点相邻，则称 $S$ 为 $G$ 的支配集。普通支配多项式定义为
+$$
+D(G,x)=\sum_{\substack{S\subseteq V\\ S\text{ 为 }G\text{ 的支配集}}}x^{|S|}.
+$$
+
+在满足 $D(G,-4)=0$ 的这类图中，最小阶数是否为 $33$？肯定答案包含两个断言，即存在满足 $D(G,-4)=0$ 的 $33$ 阶连通简单图，并且对每个满足 $1\le n<33$ 的整数 $n$，每个 $n$ 阶连通简单图 $G$ 都满足 $D(G,-4)\ne 0$。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
