@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exclusion quantifier includes order one, excludes order zero and keeps order thirty-three in the existential clause.",
+      "clause": "graph-domain",
+      "conclusion": "The graph binders range over exactly the source graph class up to relabeling, which preserves the polynomial and order.",
+      "definitions": "A simple graph on the standard finite type has symmetric loopless adjacency, and its order is the cardinality of that type.",
+      "dependencies": "This clause uses the Mathlib definitions of finite vertex types, simple graphs and graph connectivity.",
+      "hypotheses": "Both graph quantifiers require graph connectivity. Positive order implements the nonempty source domain.",
+      "nonvacuity": "The authors exhibit a connected thirty-three-vertex graph, and connected graphs also exist at all positive orders in the exclusion range.",
+      "quantifiers": "The existence clause fixes the vertex count at thirty-three and the exclusion clause quantifies over every graph at each smaller positive order.",
+      "scope_and_credit": "The graph class comes from Section One of the Alikhani and Griswold paper and applies to the second question in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set always passes by membership. The empty subset fails in the nonempty graph domain because it supplies no neighbor.",
+      "clause": "ordinary-domination",
+      "conclusion": "The filter accepts exactly those subsets for which each outside vertex has a neighbor within the subset.",
+      "definitions": "The filter expresses ordinary domination. A selected vertex satisfies the predicate by membership. Each unselected vertex needs a neighbor in the selected subset.",
+      "dependencies": "This clause uses finite powersets and graph adjacency and places no connectivity predicate on the selected subsets.",
+      "hypotheses": "The subsets are generated from the whole vertex set and the surrounding problem requires connectivity only of the ambient graph.",
+      "nonvacuity": "The family of subsets being summed over contains at least the full vertex set for every graph in the stated domain.",
+      "quantifiers": "For every vertex, the predicate tests membership in the selected subset or the existence of one adjacent vertex in that same subset.",
+      "scope_and_credit": "The condition follows the ordinary domination definition in Section One of the original paper by Alikhani and Griswold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set contributes the term of degree equal to the order of the graph, and no lower degree is artificially inserted.",
+      "clause": "polynomial-at-minus-four",
+      "conclusion": "The sum equals the value of the ordinary domination polynomial at minus four. Its zero test therefore expresses the source root condition.",
+      "definitions": "Each term is minus four raised to the cardinality of its subset. Grouping terms by that cardinality recovers the paper’s counts.",
+      "dependencies": "The sum depends on the finite-set filter and exact integer powers. Evaluation at an integer agrees with the paper’s polynomial evaluation.",
+      "hypotheses": "For each graph in the target, the summation uses integer arithmetic and the entire filtered powerset of the finite vertex set.",
+      "nonvacuity": "The sum may cancel even though the full vertex set contributes a nonzero term, as the authors’ example at order thirty-three shows.",
+      "quantifiers": "The finite sum ranges over every subset passing the domination filter and contributes one term for each such subset.",
+      "scope_and_credit": "Section One supplies the polynomial and root definitions. The fixed target specializes the argument of the polynomial to the root in item two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary order thirty-three is asserted attainable and lies outside the interval used by the exclusion conjunct.",
+      "clause": "order-33-attainment",
+      "conclusion": "The equality asserts attainment of domination root minus four at order thirty-three as part of the affirmative claim.",
+      "definitions": "The standard finite vertex type fixes the order, and the evaluation sums over ordinary dominating subsets of that graph.",
+      "dependencies": "The conjunct uses the same integer evaluation as the exclusion clause. The source proof of attainment is credited as prior work.",
+      "hypotheses": "The witness must be finite, nonempty, simple, undirected and connected, with no further structural restrictions.",
+      "nonvacuity": "The graph in Section Two of the paper witnesses this conjunct, with the stated polynomial factorization yielding zero at minus four.",
+      "quantifiers": "The first conjunct requires a single graph with exactly thirty-three vertices, with connectivity and zero evaluation on that witness.",
+      "scope_and_credit": "Theorem Two dot One and Corollary Two dot Two are due to Alikhani and Griswold and establish the attainment part of their question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one is included and order thirty-three is excluded from this universal clause. The counterexample order twenty-one lies in the interval.",
+      "clause": "smaller-positive-orders",
+      "conclusion": "The clause rules out all smaller positive orders. Its conjunction with attainment is exactly the positive answer to the question.",
+      "definitions": "The order is the number of vertices and nonvanishing refers to the same ordinary domination polynomial evaluation at minus four.",
+      "dependencies": "The universal statement uses only the frozen target definitions. The external refutation supplies a counterexample for the proof submission.",
+      "hypotheses": "The hypotheses are positive order, order strictly below thirty-three, and connectivity of the graph on the finite vertex type.",
+      "nonvacuity": "The connected twenty-one-vertex example from the fixed upstream result instantiates the hypotheses and violates the required nonvanishing.",
+      "quantifiers": "For each natural number from one through thirty-two, the clause requires nonvanishing for every connected graph on that many vertices.",
+      "scope_and_credit": "This is the minimality issue posed by Alikhani and Griswold. TrureTuring proves the refutation and gives an upper bound of twenty-one for the least order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "92a0bc4bec7f8bd3cb7ac38096309a65afa7d30f28a60fe4794c7d2c94249afe",
+  "repository": "lean4human/L4H-20261209-101912-823D-AlikhaniGriswoldMinusFourMinimumOrder",
+  "reviewer_operation": "site-review-1x3_FVRFNCcevt29wo-_sorqPQLk9GkAyLQIS5ld1zQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source is Section Four, item two of the first arXiv version, read with the graph and domination definitions in Section One and the attainment example in Section Two. The frozen manuscript and Lean target retain the graph domain, ordinary dominating subsets counted once, integer evaluation at minus four, existence at order thirty-three, and universal nonvanishing at every smaller positive order. Section Four gives the other-root and infinite-family questions their own items. The later TrureTuring theorem negates the complete affirmative statement by contradicting the second conjunct with a connected graph on twenty-one vertices.",
+  "source_digest": "5d0db687ff56122e4858886995047fb803ec6cbb962c49fc8f5861804c4dd1b8",
+  "target_id": "proposition"
+}
