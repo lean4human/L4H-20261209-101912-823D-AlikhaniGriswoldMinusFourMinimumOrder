@@ -24,6 +24,30 @@
           "value": "这个问题询问，在普通支配多项式以负四为根的连通图中，原论文构造的图是否具有最少的顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "The exclusion begins at order one and stops before thirty-three. Order thirty-three is treated by existence. The empty graph is outside the stated class.",
+        "correspondence": {
+          "conclusion": "The positive answer consists of a witness at order thirty-three and nonvanishing for every connected graph of every smaller positive order.",
+          "correspondence": "The powerset filter selects exactly the ordinary dominating sets and the integer sum evaluates their monomials at minus four. Equality and inequality to zero match the root and exclusion conditions.",
+          "definitions": "Section One defines ordinary domination by neighbors of vertices outside the selected set. Grouping the selected sets by cardinality gives the coefficient definition in the paper.",
+          "hypotheses": "Both conjuncts range over finite nonempty connected simple undirected graphs, represented on standard finite vertex types of the specified sizes.",
+          "reviewer": "site-review-1x3_FVRFNCcevt29wo-_sorqPQLk9GkAyLQIS5ld1zQ",
+          "scope": "The target is the full affirmative answer to the second question. The first question concerns other negative roots and the third asks for an infinite family at the same root.",
+          "source_statement": "The second question in Section Four on page five of the first arXiv version asks whether the least order admitting domination root minus four is thirty-three."
+        },
+        "dependencies": "The target uses Mathlib finite sets, powersets, simple graphs, connectivity and integer summation. The fixed TrureTuring disproof is an external reference for the proof submission.",
+        "domains": "Finite positive orders are represented by natural numbers and finite vertex types. Relabeling a finite graph preserves adjacency, connectivity and the cardinalities of dominating subsets.",
+        "evidence": {
+          "audit_sha256": "3980aedf75f37fbfe7cc4e003dd35d134e34dd95396dce244e3954bb38daf910",
+          "owner_pull_request": 2,
+          "proposal_sha256": "92a0bc4bec7f8bd3cb7ac38096309a65afa7d30f28a60fe4794c7d2c94249afe"
+        },
+        "nonvacuity": "The authors supply a connected graph of order thirty-three. Smaller orders include connected graphs, and the later connected graph of order twenty-one gives an actual case for the universal clause.",
+        "preparer": "site-publication-1c382468f40b8e0594354c117dd4ac3d87f06306",
+        "reviewer": "site-review-1x3_FVRFNCcevt29wo-_sorqPQLk9GkAyLQIS5ld1zQ",
+        "source_sha256": "5d0db687ff56122e4858886995047fb803ec6cbb962c49fc8f5861804c4dd1b8",
+        "target_digest": "d6d3251d6bb0fd5a187df2f9934e27712a119cab7d055d9ed1af855695a3ea32"
+      },
       "source": {
         "authors": [
           "Saeid Alikhani",
@@ -35,7 +59,7 @@
         "revision": "1c382468f40b8e0594354c117dd4ac3d87f06306",
         "sha256": "5d0db687ff56122e4858886995047fb803ec6cbb962c49fc8f5861804c4dd1b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d6d3251d6bb0fd5a187df2f9934e27712a119cab7d055d9ed1af855695a3ea32"
     }
   }
