@@ -6,7 +6,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Title
 
-    Is 33 the minimum graph order for domination root −4? (Alikhani–Griswold, Section 4, item 2)
+    Minimum graph order for the domination root negative four
 
 ## Original statement
 
@@ -33,7 +33,11 @@ Location: Section 4, item 2, p. 5. See Section 1, p. 1, for the definition of do
 
 Alikhani and Griswold establish attainment at order 33 in Theorem 2.1 and Corollary 2.2 and ask about minimality in Section 4, item 2. TrureTuring refutes minimality with a connected graph on 21 vertices. The refutation gives an upper bound of 21 for the least order.
 
-Previous manuscript commit: `0f02748bf536a994103b137afdff63a6d4dc3cb0`
+Previous manuscript commit: `a947937931f3e8122c8a90eae491600b486cbd80`
+
+## 中文题名
+
+支配根为负四所需的最小图阶
 
 ## 中文题面
 
@@ -43,3 +47,11 @@ D(G,x)=\sum_{\substack{S\subseteq V\\ S\text{ 为 }G\text{ 的支配集}}}x^{|S|
 $$
 
 在满足 $D(G,-4)=0$ 的这类图中，最小阶数是否为 $33$？肯定答案包含两个断言，即存在满足 $D(G,-4)=0$ 的 $33$ 阶连通简单图，并且对每个满足 $1\le n<33$ 的整数 $n$，每个 $n$ 阶连通简单图 $G$ 都满足 $D(G,-4)\ne 0$。
+
+## Mathematical value
+
+This question asks whether the original example has the fewest vertices among connected graphs whose ordinary domination polynomial has negative four as a root.
+
+## 中文价值说明
+
+这个问题询问，在普通支配多项式以负四为根的连通图中，原论文构造的图是否具有最少的顶点。
