@@ -10,7 +10,7 @@ noncomputable def alikhaniGriswoldDominationAtMinusFour {n : ℕ}
     (G : SimpleGraph (Fin n)) : ℤ := by
   classical
   exact ∑ S ∈ ((Finset.univ : Finset (Fin n)).powerset.filter
-    (fun S => ∀ v : Fin n, v ∈ (S : Set (Fin n)) ∨
+    (fun (S : Finset (Fin n)) => ∀ v : Fin n, v ∈ (S : Set (Fin n)) ∨
       ∃ w ∈ (S : Set (Fin n)), G.Adj v w)), (-4 : ℤ) ^ S.card
 
 /-- Alikhani and Griswold, arXiv:2608.00109v1, Section 4, item 2. -/

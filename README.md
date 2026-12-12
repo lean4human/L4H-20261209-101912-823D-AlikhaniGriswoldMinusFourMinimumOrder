@@ -25,7 +25,7 @@ Location: Section 4, item 2, p. 5. See Section 1, p. 1, for the definition of do
 
 Alikhani and Griswold establish attainment at order 33 in Theorem 2.1 and Corollary 2.2 and ask about minimality in Section 4, item 2. TrureTuring refutes minimality with a connected graph on 21 vertices. The refutation gives an upper bound of 21 for the least order.
 
-Previous manuscript commit: `a947937931f3e8122c8a90eae491600b486cbd80`
+Previous manuscript commit: `1c382468f40b8e0594354c117dd4ac3d87f06306`
 
 ## 中文题名
 
