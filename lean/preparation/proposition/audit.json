@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one is included in the exclusion. Order zero is outside the graph class and order thirty-three has its own existence clause.",
+      "clause": "graph-domain",
+      "conclusion": "The displayed graph domains cover every graph in the question up to relabelling. Relabelling preserves adjacency, connectedness, and domination evaluation.",
+      "definitions": "The vertices of any finite graph of order n can be relabelled by the n elements of Fin n. SimpleGraph supplies symmetric, irreflexive adjacency.",
+      "dependencies": "The graph class uses Mathlib simple graphs, finite vertex labels and connectedness. The relabelling explains the choice of labels.",
+      "hypotheses": "Both clauses restrict the ambient graph to be connected. The fixed witness order and the positive lower bound supply nonemptiness.",
+      "nonvacuity": "A complete graph exists at every positive order, so connectedness supplies a meaningful domain at each quantified order.",
+      "quantifiers": "The existence clause fixes the order at thirty-three. The exclusion clause ranges over every smaller positive order and every connected graph of that order.",
+      "scope_and_credit": "The graph class is taken from Section One of Alikhani and Griswold. The ambient graph may have any arrangement of edges compatible with that class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole vertex set always passes the filter. The empty subset fails the filter for a nonempty ambient graph.",
+      "clause": "ordinary-domination",
+      "conclusion": "The filter selects exactly the dominating subsets in the paper. Adjacency is symmetric, so writing the outside vertex first preserves the condition.",
+      "definitions": "The membership disjunction expresses ordinary domination because the neighbor requirement falls on each vertex outside the candidate subset.",
+      "dependencies": "The corrected binder is a finite set, and its coercion to a set provides the same vertex membership for both membership tests.",
+      "hypotheses": "Predicates are evaluated for a finite vertex subset of the ambient simple graph. Root evaluation imposes no further condition on the induced subgraph.",
+      "nonvacuity": "The whole vertex set provides a dominating subset for every allowed graph, independently of the presence of a root.",
+      "quantifiers": "For each vertex and each candidate subset, either the vertex belongs to the subset or some member of the subset is its neighbor.",
+      "scope_and_credit": "The definition is Alikhani and Griswold’s ordinary domination from Section One. Connectedness belongs to the ambient graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For each permitted graph the full subset contributes one summand of degree equal to its order. Subsets of a size with no dominating sets contribute zero to that coefficient.",
+      "clause": "polynomial-at-minus-four",
+      "conclusion": "The integer sum equals the ordinary domination polynomial evaluated at negative four. The ordinary integer embedding preserves its vanishing over the complex numbers.",
+      "definitions": "A summand is negative four raised to the cardinality of one dominating subset. Grouping equal cardinalities recovers the paper’s coefficient counts.",
+      "dependencies": "The expression uses the finite powerset, the domination filter, finite-set cardinality and integer exponentiation. It has no dependence on the counterexample.",
+      "hypotheses": "The label set is finite and the summation is in the integers. The fixed evaluation point is the integer negative four.",
+      "nonvacuity": "There is always a full-set term. Vanishing at this negative integer is possible through cancellation, as the original example shows.",
+      "quantifiers": "The powerset ranges over all vertex subsets exactly once and the filter ranges over all dominating ones, at each finite graph order.",
+      "scope_and_credit": "Section One gives the polynomial and the definition of a root. A zero evaluation suffices for the question, which makes no requirement on root multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed order is treated by existence. Every smaller positive order is governed by a separate universal clause.",
+      "clause": "order-33-attainment",
+      "conclusion": "The first conjunct asserts that thirty-three is attained among the orders of connected graphs having negative four as a domination root.",
+      "definitions": "The order is the cardinality of the vertex set, and a domination root is a zero of the ordinary domination polynomial.",
+      "dependencies": "The Lean clause uses the graph class and the integer evaluation definition. Theorem Two point One and Corollary Two point Two establish attainment in the source.",
+      "hypotheses": "The graph is finite, simple, undirected and connected. The existential statement requires exactly thirty-three vertices.",
+      "nonvacuity": "The construction and factorization in Section Two give a connected graph of the required order with a zero at negative four.",
+      "quantifiers": "The first conjunct requires one connected simple graph on the thirty-three labels with vanishing integer evaluation.",
+      "scope_and_credit": "The thirty-three-vertex example is due to the original authors. The first conjunct records their previously established attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes orders one and thirty-two and excludes both zero and thirty-three. The separate first conjunct tests attainment at thirty-three.",
+      "clause": "smaller-positive-orders",
+      "conclusion": "Every graph in the quantified range is asserted to have nonzero evaluation. A zero in that range refutes the complete conjunction.",
+      "definitions": "The comparison is between vertex cardinalities. A nonzero value of the same ordinary domination evaluation excludes negative four as a root.",
+      "dependencies": "The frozen clause uses only the graph class, evaluation and natural order. The separate Trureturing refutation uses its witness at order twenty-one.",
+      "hypotheses": "The two inequalities bound the natural number and the graph still has to satisfy ambient connectedness.",
+      "nonvacuity": "The connected counterexample of order twenty-one lies within the asserted range and realizes zero evaluation there.",
+      "quantifiers": "The second conjunct universally quantifies over each natural number from one through thirty-two and all connected graphs on that many vertices.",
+      "scope_and_credit": "This is the minimality question posed by Alikhani and Griswold. Trureturing gives a negative answer and an upper bound of twenty-one for the actual least order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f90a06a5aad4baeb6e465c19b53c13dd983e25c1cd3ac64755c9af85128a7e9f",
+  "repository": "lean4human/L4H-20261209-101912-823D-AlikhaniGriswoldMinusFourMinimumOrder",
+  "reviewer_operation": "site-review-zJLXhoKa_ptwAwickbe8Rd82BqOsJaNJugVE_4lj6fM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen description and target cover the ambient graph class and ordinary domination from Section One, the thirty-three-vertex attainment in Section Two, and the exclusion of every smaller positive order required by Section Four, item two. The separate question about other roots and the separate question about an infinite family have their own scope.",
+  "source_digest": "99c95d489319d9748da4a7f86559dd095e09aecf8c9d0665f0aa1b48b5ddd155",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个问题询问，在普通支配多项式以负四为根的连通图中，原论文构造的图是否具有最少的顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "The exclusion spans one through thirty-two. The existential conjunct treats thirty-three. For a nonempty graph the empty subset fails domination and the full subset dominates.",
+        "correspondence": {
+          "conclusion": "The candidate order must be attained, and every connected graph of smaller positive order must have nonzero ordinary domination evaluation at negative four.",
+          "correspondence": "Relabelling to a finite ordinal preserves the graph conditions and subset cardinalities. The frozen integer sum matches the polynomial’s root test at the specified integer.",
+          "definitions": "Section One defines order by vertex count, domination by adjacency to the subset from outside it, and polynomial coefficients by counts of dominating subsets.",
+          "hypotheses": "The ambient graph is finite, nonempty, connected, simple and undirected. Every dominating subset is counted once.",
+          "reviewer": "site-review-zJLXhoKa_ptwAwickbe8Rd82BqOsJaNJugVE_4lj6fM",
+          "scope": "The proposition is the complete affirmative answer to item two. The authors establish attainment, and the later counterexample supplies a disproof of minimality and an upper bound.",
+          "source_statement": "Section Four, item two asks whether thirty-three is the minimum order of a graph with negative four as a domination root."
+        },
+        "dependencies": "The target uses Mathlib simple graphs, connectedness, finite powersets and integer arithmetic. The Trureturing result is a separate proof dependency for the proposed disproof.",
+        "domains": "Orders are positive natural numbers, vertices are finite labels, and evaluation is over the integers. At this integer, zero agrees with polynomial vanishing over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "45b72c13e7295820fd08ecc95c9d6ae1e0c0bbf801f8d28771691a46c8c35cac",
+          "owner_pull_request": 3,
+          "proposal_sha256": "f90a06a5aad4baeb6e465c19b53c13dd983e25c1cd3ac64755c9af85128a7e9f"
+        },
+        "nonvacuity": "The original authors give a thirty-three-vertex example. The independently recorded twenty-one-vertex counterexample satisfies connectedness and vanishing within the smaller-order range.",
+        "preparer": "site-publication-90e217fc9a98567dea7dd25f4de4b64c12b866d3",
+        "reviewer": "site-review-zJLXhoKa_ptwAwickbe8Rd82BqOsJaNJugVE_4lj6fM",
+        "source_sha256": "99c95d489319d9748da4a7f86559dd095e09aecf8c9d0665f0aa1b48b5ddd155",
+        "target_digest": "097b98cb16f0e3f2dd351871af101128ae99eaa6786a9a17a188df1197de2ebe"
+      },
       "source": {
         "authors": [
           "Saeid Alikhani",
@@ -35,7 +59,7 @@
         "revision": "90e217fc9a98567dea7dd25f4de4b64c12b866d3",
         "sha256": "99c95d489319d9748da4a7f86559dd095e09aecf8c9d0665f0aa1b48b5ddd155"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "097b98cb16f0e3f2dd351871af101128ae99eaa6786a9a17a188df1197de2ebe"
     }
   }

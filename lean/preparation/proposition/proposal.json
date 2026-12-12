@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite nonempty connected simple undirected graph.",
+      "id": "graph-domain",
+      "lean_fragment": "  (∃ G : SimpleGraph (Fin 33),\n    G.Connected ∧ alikhaniGriswoldDominationAtMinusFour G = 0) ∧\n  (∀ n : ℕ, 1 ≤ n → n < 33 →\n    ∀ G : SimpleGraph (Fin n), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V$ dominates $G$ if each vertex outside $S$ is adjacent to some vertex in $S$.",
+      "id": "ordinary-domination",
+      "lean_fragment": "    (fun (S : Finset (Fin n)) => ∀ v : Fin n, v ∈ (S : Set (Fin n)) ∨\n      ∃ w ∈ (S : Set (Fin n)), G.Adj v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary domination polynomial is\n$$\nD(G,x)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}}x^{|S|}.\n$$\n\nIs $33$ the smallest order of a graph of this kind for which $D(G,-4)=0$?",
+      "id": "polynomial-at-minus-four",
+      "lean_fragment": "  exact ∑ S ∈ ((Finset.univ : Finset (Fin n)).powerset.filter\n    (fun (S : Finset (Fin n)) => ∀ v : Fin n, v ∈ (S : Set (Fin n)) ∨\n      ∃ w ∈ (S : Set (Fin n)), G.Adj v w)), (-4 : ℤ) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $33$ the smallest order of a graph of this kind for which $D(G,-4)=0$? The affirmative claim is that such a graph exists on $33$ vertices",
+      "id": "order-33-attainment",
+      "lean_fragment": "  (∃ G : SimpleGraph (Fin 33),\n    G.Connected ∧ alikhaniGriswoldDominationAtMinusFour G = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n$ with $1\\le n<33$, every connected simple graph $G$ on $n$ vertices has $D(G,-4)\\ne 0$.",
+      "id": "smaller-positive-orders",
+      "lean_fragment": "  (∀ n : ℕ, 1 ≤ n → n < 33 →\n    ∀ G : SimpleGraph (Fin n), G.Connected →\n      alikhaniGriswoldDominationAtMinusFour G ≠ 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-90e217fc9a98567dea7dd25f4de4b64c12b866d3",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records attainment at order thirty-three and nonvanishing for every connected graph of smaller positive order. The later counterexample on twenty-one vertices refutes the proposed minimum and gives an upper bound of twenty-one.",
+      "credit": "Saeid Alikhani and Max Griswold posed the second question in Section Four and established attainment at order thirty-three in Section Two. Trureturing supplied the connected counterexample on twenty-one vertices.",
+      "motivation": "This question asks whether the original example has the fewest vertices among connected graphs whose ordinary domination polynomial has negative four as a root.",
+      "statement": "Let $G=(V,E)$ be a finite nonempty connected simple undirected graph. A subset $S\\subseteq V$ dominates $G$ if each vertex outside $S$ is adjacent to some vertex in $S$. The ordinary domination polynomial is\n$$\nD(G,x)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}}x^{|S|}.\n$$\n\nIs $33$ the smallest order of a graph of this kind for which $D(G,-4)=0$? The affirmative claim is that such a graph exists on $33$ vertices and that for every integer $n$ with $1\\le n<33$, every connected simple graph $G$ on $n$ vertices has $D(G,-4)\\ne 0$.",
+      "title": "Minimum graph order for the domination root negative four"
+    },
+    "zh": {
+      "contribution": "形式化同时写出三十三阶可达以及所有更小正阶的连通图取值均非零。后续的二十一阶连通反例否证了三十三阶最小，并给出最小阶数的上界二十一。",
+      "credit": "赛义德·阿里哈尼与马克斯·格里斯沃尔德在第四节第二问提出最小性问题，并在第二节证明三十三阶可达。二十一阶连通反例由 Trureturing 给出。",
+      "motivation": "这个问题询问，在普通支配多项式以负四为根的连通图中，原论文构造的图是否具有最少的顶点。",
+      "statement": "设 $G=(V,E)$ 为有限非空连通无向简单图。若 $S\\subseteq V$ 之外的每个顶点都与 $S$ 中的某个顶点相邻，则称 $S$ 为 $G$ 的支配集。普通支配多项式定义为\n$$\nD(G,x)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ 为 }G\\text{ 的支配集}}}x^{|S|}.\n$$\n\n在满足 $D(G,-4)=0$ 的这类图中，最小阶数是否为 $33$？肯定答案包含两个断言，即存在满足 $D(G,-4)=0$ 的 $33$ 阶连通简单图，并且对每个满足 $1\\le n<33$ 的整数 $n$，每个 $n$ 阶连通简单图 $G$ 都满足 $D(G,-4)\\ne 0$。",
+      "title": "支配根为负四所需的最小图阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-101912-823D-AlikhaniGriswoldMinusFourMinimumOrder",
+  "review_scope": {
+    "boundary_cases": "The exclusion spans one through thirty-two. The existential conjunct treats thirty-three. For a nonempty graph the empty subset fails domination and the full subset dominates.",
+    "correspondence": {
+      "conclusion": "The candidate order must be attained, and every connected graph of smaller positive order must have nonzero ordinary domination evaluation at negative four.",
+      "correspondence": "Relabelling to a finite ordinal preserves the graph conditions and subset cardinalities. The frozen integer sum matches the polynomial’s root test at the specified integer.",
+      "definitions": "Section One defines order by vertex count, domination by adjacency to the subset from outside it, and polynomial coefficients by counts of dominating subsets.",
+      "hypotheses": "The ambient graph is finite, nonempty, connected, simple and undirected. Every dominating subset is counted once.",
+      "reviewer": "site-review-zJLXhoKa_ptwAwickbe8Rd82BqOsJaNJugVE_4lj6fM",
+      "scope": "The proposition is the complete affirmative answer to item two. The authors establish attainment, and the later counterexample supplies a disproof of minimality and an upper bound.",
+      "source_statement": "Section Four, item two asks whether thirty-three is the minimum order of a graph with negative four as a domination root."
+    },
+    "dependencies": "The target uses Mathlib simple graphs, connectedness, finite powersets and integer arithmetic. The Trureturing result is a separate proof dependency for the proposed disproof.",
+    "domains": "Orders are positive natural numbers, vertices are finite labels, and evaluation is over the integers. At this integer, zero agrees with polynomial vanishing over the complex numbers.",
+    "nonvacuity": "The original authors give a thirty-three-vertex example. The independently recorded twenty-one-vertex counterexample satisfies connectedness and vanishing within the smaller-order range.",
+    "preparer": "site-publication-90e217fc9a98567dea7dd25f4de4b64c12b866d3",
+    "reviewer": "site-review-zJLXhoKa_ptwAwickbe8Rd82BqOsJaNJugVE_4lj6fM",
+    "source_sha256": "99c95d489319d9748da4a7f86559dd095e09aecf8c9d0665f0aa1b48b5ddd155",
+    "target_digest": "097b98cb16f0e3f2dd351871af101128ae99eaa6786a9a17a188df1197de2ebe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Saeid Alikhani",
+      "Max Griswold"
+    ],
+    "locator": "Section 4, item 2, p. 5. See Section 1, p. 1, for the definition of domination and Section 2, Theorem 2.1 and Corollary 2.2, p. 2, for attainment at order 33.",
+    "path": "README.md",
+    "prior_credit": "Alikhani and Griswold establish attainment at order 33 in Theorem 2.1 and Corollary 2.2 and ask about minimality in Section 4, item 2. TrureTuring refutes minimality with a connected graph on 21 vertices. The refutation gives an upper bound of 21 for the least order.",
+    "revision": "90e217fc9a98567dea7dd25f4de4b64c12b866d3",
+    "sha256": "99c95d489319d9748da4a7f86559dd095e09aecf8c9d0665f0aa1b48b5ddd155"
+  },
+  "source_digest": "99c95d489319d9748da4a7f86559dd095e09aecf8c9d0665f0aa1b48b5ddd155",
+  "sources": {
+    "README.md": {
+      "sha256": "99c95d489319d9748da4a7f86559dd095e09aecf8c9d0665f0aa1b48b5ddd155"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped BigOperators\n\n/-- The ordinary domination polynomial evaluated at `-4`. -/\nnoncomputable def alikhaniGriswoldDominationAtMinusFour {n : ℕ}\n    (G : SimpleGraph (Fin n)) : ℤ := by\n  classical\n  exact ∑ S ∈ ((Finset.univ : Finset (Fin n)).powerset.filter\n    (fun (S : Finset (Fin n)) => ∀ v : Fin n, v ∈ (S : Set (Fin n)) ∨\n      ∃ w ∈ (S : Set (Fin n)), G.Adj v w)), (-4 : ℤ) ^ S.card\n\n/-- Alikhani and Griswold, arXiv:2608.00109v1, Section 4, item 2. -/\ndef wishpool_target_prop : Prop :=\n  (∃ G : SimpleGraph (Fin 33),\n    G.Connected ∧ alikhaniGriswoldDominationAtMinusFour G = 0) ∧\n  (∀ n : ℕ, 1 ≤ n → n < 33 →\n    ∀ G : SimpleGraph (Fin n), G.Connected →\n      alikhaniGriswoldDominationAtMinusFour G ≠ 0)\n",
+    "state": "preparing",
+    "target_digest": "097b98cb16f0e3f2dd351871af101128ae99eaa6786a9a17a188df1197de2ebe"
+  },
+  "target_id": "proposition"
+}
