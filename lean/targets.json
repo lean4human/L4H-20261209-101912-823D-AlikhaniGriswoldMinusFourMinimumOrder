@@ -32,11 +32,11 @@
         "locator": "Section 4, item 2, p. 5. See Section 1, p. 1, for the definition of domination and Section 2, Theorem 2.1 and Corollary 2.2, p. 2, for attainment at order 33.",
         "path": "README.md",
         "prior_credit": "Alikhani and Griswold establish attainment at order 33 in Theorem 2.1 and Corollary 2.2 and ask about minimality in Section 4, item 2. TrureTuring refutes minimality with a connected graph on 21 vertices. The refutation gives an upper bound of 21 for the least order.",
-        "revision": "1c382468f40b8e0594354c117dd4ac3d87f06306",
-        "sha256": "5d0db687ff56122e4858886995047fb803ec6cbb962c49fc8f5861804c4dd1b8"
+        "revision": "90e217fc9a98567dea7dd25f4de4b64c12b866d3",
+        "sha256": "99c95d489319d9748da4a7f86559dd095e09aecf8c9d0665f0aa1b48b5ddd155"
       },
       "state": "preparing",
-      "target_digest": "d6d3251d6bb0fd5a187df2f9934e27712a119cab7d055d9ed1af855695a3ea32"
+      "target_digest": "097b98cb16f0e3f2dd351871af101128ae99eaa6786a9a17a188df1197de2ebe"
     }
   }
 }
